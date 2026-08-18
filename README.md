@@ -1,8 +1,9 @@
 # lepmap3_pipeline
 ###LepMap 3
 
-##step 0 : install Lepmap
-#https://sourceforge.net/p/lep-map3/wiki/LM3%20Home/
+## Step 0: Install Lepmap
+
+See [Lep-MAP3 Wiki](https://sourceforge.net/p/lep-map3/wiki/LM3%20Home/).
 #download the binaries from https://sourceforge.net/projects/lep-map3/files/ 
 #unzip /bin into the lepmap_pipeline folder
 #everything should now be run by "java -cp bin/ Modulename"
@@ -10,13 +11,13 @@
 # step 1 : prepare input files
 #- Genotypes
 #post.gz coming from preparing script for lepmap, based on bam files. Run scripts from lepmap pre-processing pipeine (see wiki)
-#in pileupParser2.awk, on line 21, we cna adjust the minimum coverage for filtering
+#in pileupParser2.awk, on line 21, we can adjust the minimum coverage for filtering
 #The sequencing data processing pipeline for Lep-MAP3 is based on "SAMtools mpileup" and custom scripts
 #pileupParser2.awk and pileup2posterior.awk, provided in scripts.zip. 
 
 samtools mpileup -q 10 -Q 10 -s $(cat sorted_bams)|awk -f pileupParser2.awk|awk -f pileup2posterior.awk|gzip >post.gz
 
-#as posterior names, we used ready_for_lepmap3_"covX"_"family".gz (X is the minimum coverage given as filter)
+#Posterior file naming convention: `ready_for_lepmap3_<covX>_<family>.gz` (where X is the minimum coverage threshold).
 
 
 #- Pedigree 
